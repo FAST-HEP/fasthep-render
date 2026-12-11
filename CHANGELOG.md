@@ -12,6 +12,17 @@ stays empty.
 
 ## [Unreleased]
 
+## [2026.12.1] - 2026-12-11
+
+### Changed
+
+- **Breaking**: **reports**: Stop setting the artifact format on results (2026-11-26)
+
+### Fixed
+
+- **reports**: Report the files written as absolute paths (2026-11-25)
+- **sinks**: Report one result per file a heatmap writes and none for a skipped render (2026-11-25)
+
 ## [2026.11.1] - 2026-11-02
 
 ### Added
