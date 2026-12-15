@@ -6,6 +6,7 @@ from typing import Any
 import pytest
 from fasthep_toolbench.command import CommandResult
 from hepflow.build_layout import BuildPaths
+from hepflow.runtime.hooks.loaders import describe_hook
 
 from fasthep_render.api import render_path, render_spec_file
 from fasthep_render.graph import compile_hooks, d2
@@ -227,8 +228,6 @@ def test_render_compile_graph_renders_regardless_of_size(
 
 
 def test_graph_d2_hook_is_an_observe_hook_on_compile_after_compile() -> None:
-    from hepflow.runtime.hooks.loaders import describe_hook
-
     description = describe_hook(compile_hooks.GraphD2)
 
     assert description.name == "fasthep.render.graph_d2"
