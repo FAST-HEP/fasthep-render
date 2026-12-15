@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from hepflow.build_layout import BuildPaths
+from hepflow.model.hooks import Hook, HookParams, on
 
 from fasthep_render.api import render_path
 from fasthep_render.model import RenderStatus
@@ -14,14 +15,26 @@ from fasthep_render.model import RenderStatus
 # `fasthep render graph` renders them.
 DEFAULT_MAX_D2_BYTES = 50_000
 
-GRAPH_D2_RENDER_HOOK_SPEC = {
-    "name": "fasthep.render.graph_d2",
-    "kind": "compile_hook",
-    "version": "1.0",
-    "lifecycle": {"when": "after_compile"},
-    "input": {"artifacts": ["graph_d2"]},
-    "result": {"artifacts": ["graph_render"]},
-}
+
+class GraphD2Params(HookParams):
+    max_d2_bytes: int = DEFAULT_MAX_D2_BYTES
+
+
+class GraphD2(Hook):
+    """Observe: renders ``graph/graph.d2`` of the compile output to ``graph/graph.svg``.
+
+    A failure only warns and is recorded in the compile record; bind it with ``on_error: fail``
+    to stop the compile.
+    """
+
+    name = "fasthep.render.graph_d2"
+    mode = "observe"
+    scopes = ("dataset", "run")
+    Params = GraphD2Params
+
+    @on("compile.after_compile")
+    def render(self, *, ctx: Any) -> dict[str, Any]:
+        return render_graph_d2_hook(ctx, max_d2_bytes=self.params.max_d2_bytes)
 
 
 def render_graph_d2_hook(ctx: Any, **params: Any) -> dict[str, Any]:
