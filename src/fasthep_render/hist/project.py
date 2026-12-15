@@ -19,6 +19,7 @@ from fasthep_render.render_types import RenderCommonSpec, RenderTypeSpec
 PROJECT_RENDER_SPEC = {
     "name": "hep.render.project",
     "kind": "sink",
+    "hooks": [{"name": "fasthep.render.hist_axes"}],
     "version": "1.0",
     "params": {
         "spec": {"type": "mapping", "required": True},

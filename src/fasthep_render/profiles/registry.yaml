@@ -14,6 +14,9 @@ registry:
       impl: fasthep_render.graph.d2:render_d2
 
   hooks:
+    fasthep.render.hist_axes:
+      impl: fasthep_render.hooks.hist_axes:HistAxes
+
     fasthep.render.graph_d2:
       impl: fasthep_render.graph.compile_hooks:GraphD2
 
