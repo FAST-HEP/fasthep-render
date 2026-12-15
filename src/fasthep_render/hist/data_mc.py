@@ -25,6 +25,7 @@ from fasthep_render.render_types import RenderCommonSpec, RenderTypeSpec
 DATA_MC_RENDER_SPEC = {
     "name": "hep.render.data_mc",
     "kind": "sink",
+    "hooks": [{"name": "fasthep.render.hist_axes"}],
     "version": "1.0",
     "params": {
         "spec": {"type": "mapping", "required": False},

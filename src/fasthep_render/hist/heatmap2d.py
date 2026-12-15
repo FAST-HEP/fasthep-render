@@ -17,6 +17,7 @@ from fasthep_render.render_types import RenderCommonSpec, RenderTypeSpec
 HEATMAP2D_RENDER_SPEC = {
     "name": "hep.render.heatmap2d",
     "kind": "sink",
+    "hooks": [{"name": "fasthep.render.hist_axes"}],
     "version": "1.0",
     "params": {
         "spec": {"type": "mapping", "required": False},
