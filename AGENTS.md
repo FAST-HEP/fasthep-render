@@ -40,7 +40,7 @@ scope. Do not duplicate analysis logic merely to make a plot easier to draw.
 - `src/fasthep_render/registry.py` - package-local renderer registry for
   standalone and nested renderer dispatch.
 - `src/fasthep_render/profiles/registry.yaml` - Flow registry entries for
-  render sinks, graph compile hooks, report templates, and internal renderers.
+  render sinks, the graph compile hook (`Hook`), report templates, and internal renderers.
 - `src/fasthep_render/hist/` - histogram plot renderers and render-side
   projection/comparison helpers.
 - `src/fasthep_render/tables/cutflow_csv.py` - cutflow CSV renderer.

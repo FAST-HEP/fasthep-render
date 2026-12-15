@@ -224,3 +224,14 @@ def test_render_compile_graph_renders_regardless_of_size(
 
     assert seen["args"] == ("d2", graph_dir / "graph.d2", graph_dir / "graph.svg")
     assert result["status"] == "rendered"
+
+
+def test_graph_d2_hook_is_an_observe_hook_on_compile_after_compile() -> None:
+    from hepflow.runtime.hooks.loaders import describe_hook
+
+    description = describe_hook(compile_hooks.GraphD2)
+
+    assert description.name == "fasthep.render.graph_d2"
+    assert description.mode == "observe"
+    assert description.events == ("compile.after_compile",)
+    assert compile_hooks.GraphD2.Params().max_d2_bytes == 50_000

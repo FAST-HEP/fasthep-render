@@ -25,10 +25,10 @@ def test_registry_profile_loads_render_sink_specs_and_impls(tmp_path) -> None:
         "spec": "fasthep_render.graph.d2:D2_RENDER_TYPE",
         "impl": "fasthep_render.graph.d2:render_d2",
     }
-    assert cfg["registry"]["compile_hooks"]["fasthep.render.graph_d2"] == {
-        "spec": "fasthep_render.graph.compile_hooks:GRAPH_D2_RENDER_HOOK_SPEC",
-        "impl": "fasthep_render.graph.compile_hooks:render_graph_d2_hook",
+    assert cfg["registry"]["hooks"]["fasthep.render.graph_d2"] == {
+        "impl": "fasthep_render.graph.compile_hooks:GraphD2",
     }
+    assert cfg["hooks"] == [{"kind": "fasthep.render.graph_d2"}]
 
     for name in expected:
         sink_spec = load_object(sinks[name]["spec"])
