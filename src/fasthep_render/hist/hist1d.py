@@ -4,7 +4,6 @@ import contextlib
 from dataclasses import dataclass
 from typing import Any, Literal
 
-import matplotlib.pyplot as plt
 import mplhep as mh
 from hepflow.model.issues import FlowIssue
 
@@ -16,6 +15,7 @@ from fasthep_render.hist.common import (
     resolve_label,
 )
 from fasthep_render.hist.inputs import resolve_single_hist_input
+from fasthep_render.hist.mpl import plt
 from fasthep_render.model import RenderOutcome, RenderStatus
 from fasthep_render.render_types import RenderCommonSpec, RenderTypeSpec
 
