@@ -3,7 +3,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Literal
 
-import matplotlib.pyplot as plt
 import mplhep as mh
 import numpy as np
 from hepflow.model.issues import FlowIssue, IssueLevel
@@ -11,6 +10,7 @@ from matplotlib.gridspec import GridSpec
 from mplhep.comp import comparison as mplhep_comparison
 
 from fasthep_render.api import run_render_sink
+from fasthep_render.hist.mpl import plt
 from fasthep_render.model import RenderOutcome, RenderStatus
 from fasthep_render.render_types import RenderCommonSpec, RenderTypeSpec
 

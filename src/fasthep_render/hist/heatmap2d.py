@@ -5,12 +5,12 @@ from math import ceil, sqrt
 from pathlib import Path
 from typing import Any
 
-import matplotlib.pyplot as plt
 import mplhep as mh
 from hepflow.model.issues import FlowIssue
 
 from fasthep_render.api import run_render_sink
 from fasthep_render.hist.inputs import resolve_single_hist_input
+from fasthep_render.hist.mpl import plt
 from fasthep_render.model import RenderOutcome, RenderStatus
 from fasthep_render.render_types import RenderCommonSpec, RenderTypeSpec
 
