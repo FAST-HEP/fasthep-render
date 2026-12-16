@@ -12,6 +12,17 @@ stays empty.
 
 ## [Unreleased]
 
+## [2026.12.2] - 2026-12-16
+
+### Added
+
+- **Breaking**: **graph**: Bind fasthep.render.graph_d2 as a flow Hook (2026-12-15)
+- **Breaking**: **hist**: Infer histogram render axes in a compile.node hook (2026-12-15)
+
+### Fixed
+
+- **hist**: Always render with the non-interactive Agg backend (2026-12-16)
+
 ## [2026.12.1] - 2026-12-11
 
 ### Changed

@@ -24,7 +24,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "fasthep-flow",
+    "fasthep-flow >=2026.12.2",
     "fasthep-toolbench",
     "hist",
     "jinja2",
