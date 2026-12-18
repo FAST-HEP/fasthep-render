@@ -90,7 +90,7 @@ def prepare_schema_validation_context(
 ) -> dict[str, Any]:
     labels = dict(labels or {})
     comparisons = []
-    for comparison_id, comparison in raw.items():
+    for comparison_id, comparison in _keyed_comparisons(raw).items():
         if not isinstance(comparison, dict):
             raise ValueError(
                 "schema validation report inputs must be schema-comparison objects"
@@ -107,9 +107,36 @@ def prepare_schema_validation_context(
     return {
         "title": "Schema Validation Report",
         "note": note,
+        "campaigns": _campaigns(comparisons),
         "comparisons": comparisons,
         "input_products": _input_products(input_products or {}),
     }
+
+
+def _keyed_comparisons(raw: dict[str, Any]) -> dict[str, Any]:
+    """Return the comparisons by name, wrapping a single unwrapped comparison.
+
+    A sink with several inputs receives a dict keyed by input name; a sink with
+    exactly one input receives the value itself.
+    """
+    if raw.get("kind") == "schema_comparison":
+        return {"comparison": raw}
+    return raw
+
+
+def _campaigns(comparisons: list[dict[str, Any]]) -> dict[str, str] | None:
+    """The campaigns to name in the report, or None unless the labels give both."""
+    pairs = {
+        (str(c["reference_campaign"]), str(c["target_campaign"]))
+        for c in comparisons
+        if c["reference_campaign"] and c["target_campaign"]
+    }
+    if len(pairs) != 1:
+        return None
+    reference, target = next(iter(pairs))
+    if reference == target:
+        return None
+    return {"reference": reference, "target": target}
 
 
 def _comparison_context(
@@ -142,6 +169,8 @@ def _comparison_context(
         "target": str(comparison.get("target") or ""),
         "reference_label": str(label_cfg.get("reference_label") or "Legacy"),
         "target_label": str(label_cfg.get("target_label") or "FAST-HEP"),
+        "reference_campaign": str(label_cfg.get("reference_campaign") or ""),
+        "target_campaign": str(label_cfg.get("target_campaign") or ""),
         "counts": {
             "reference": reference_count,
             "target": target_count,
