@@ -3,6 +3,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from fasthep_render.reports.schema_validation import (
     prepare_schema_validation_context,
     run_schema_validation_render,
@@ -104,7 +106,8 @@ def test_schema_validation_render_writes_markdown_html_and_manifest_metadata(
     assert "# Schema Validation Report" in report
     assert "reference = legacy" in report
     assert "target = FAST-HEP" in report
-    assert "not equivalent productions" in report
+    assert "Differences are diagnostic" in report
+    assert "Run 3 2024" not in report
     assert "| MC | 3 | 1 | 2 | 2 | 2 |" in report
     assert "`legacy_only_a`" in report
     assert "`legacy_only_b`" in report
@@ -131,6 +134,59 @@ def test_schema_validation_render_writes_markdown_html_and_manifest_metadata(
             "kind": "schema_comparison",
         }
     ]
+
+
+def _single_input_outputs(
+    tmp_path: Path, target: dict, spec: dict | None = None
+) -> str:
+    outputs = run_schema_validation_render(
+        target,
+        spec={
+            "outputs": [{"path": "report.md", "format": "markdown"}],
+            **(spec or {}),
+        },
+        ctx={"outdir": str(tmp_path)},
+    )
+    return Path(outputs[0].path).read_text(encoding="utf-8")
+
+
+def test_schema_validation_accepts_one_unwrapped_comparison(tmp_path: Path) -> None:
+    unwrapped = _single_input_outputs(tmp_path, _comparison())
+    keyed = _single_input_outputs(tmp_path, {"comparison": _comparison()})
+
+    assert "| comparison | 3 | 1 | 2 | 2 | 2 |" in unwrapped
+    assert unwrapped == keyed
+
+
+def test_schema_validation_rejects_an_input_that_is_not_a_comparison() -> None:
+    with pytest.raises(ValueError, match="schema-comparison objects"):
+        prepare_schema_validation_context({"kind": "cutflow", "rows": []})
+    with pytest.raises(ValueError, match="schema-comparison objects"):
+        prepare_schema_validation_context({"mc": [1, 2]})
+
+
+def test_schema_validation_names_campaigns_only_when_the_labels_give_them(
+    tmp_path: Path,
+) -> None:
+    campaigns = {
+        "reference_campaign": "Run 3 2022 / NanoAODv12",
+        "target_campaign": "Run 3 2024 / NanoAODv15",
+    }
+    named = _single_input_outputs(
+        tmp_path, {"mc": _comparison()}, {"comparisons": {"mc": campaigns}}
+    )
+    assert "FAST-HEP uses Run 3 2024 / NanoAODv15-derived inputs" in named
+    assert "Run 3 2022 / NanoAODv12-derived inputs" in named
+
+    same = {
+        "reference_campaign": "Run 3 2022 / NanoAODv12",
+        "target_campaign": "Run 3 2022 / NanoAODv12",
+    }
+    for labels in ({}, {"mc": same}, {"mc": {"target_campaign": "Run 3 2024"}}):
+        report = _single_input_outputs(
+            tmp_path, {"mc": _comparison()}, {"comparisons": labels}
+        )
+        assert "-derived inputs" not in report
 
 
 def test_schema_validation_render_does_not_mutate_comparison_product(tmp_path: Path) -> None:

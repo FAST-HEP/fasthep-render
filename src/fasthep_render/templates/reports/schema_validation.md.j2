@@ -3,10 +3,15 @@
 This report compares schema-comparison products with `reference = legacy` and
 `target = FAST-HEP`.
 
+{% if campaigns %}
 These first-pass inputs are structurally similar, not equivalent productions:
-FAST-HEP uses Run 3 2024 / NanoAODv15-derived inputs, while legacy uses Run 3
-2022 / NanoAODv12-derived inputs. Differences are diagnostic in this workflow;
-no pass/fail threshold is applied yet.
+FAST-HEP uses {{ campaigns.target }}-derived inputs, while legacy uses
+{{ campaigns.reference }}-derived inputs. Differences are diagnostic in this
+workflow; no pass/fail threshold is applied yet.
+{% else %}
+Differences are diagnostic in this workflow; no pass/fail threshold is applied
+yet.
+{% endif %}
 {% if note %}
 
 {{ note }}
